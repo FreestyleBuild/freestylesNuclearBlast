@@ -2,7 +2,7 @@
 
 freestylesNuclearBlast_fnc_aceDamage
 
-Apply damage to a unit using ACE, applied to the body region. (Discributed if "exposive" is used).
+Apply damage to a unit using ACE, applied to the body region. (Distributed if "exposive" is used).
 Values greater or equal to 2 are lethal.
 
 

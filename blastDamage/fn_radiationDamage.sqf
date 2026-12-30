@@ -2,7 +2,7 @@
 
 freestylesNuclearBlast_fnc_radiationDamage
 
-Apply radiation damage to units in blast area. Includes nuclear radioation and thermal.
+Apply radiation damage to units in blast area. Includes nuclear and thermal radiation.
 Amount of damage depends on zones for each category, damage between categories can add up.
 
 
@@ -22,10 +22,11 @@ params["_position", "_5000rem", "_500rem", "_100burn", "_50burn", "_duration"];
 
 private["_burnedUnits", "_radiatedUnits", "_burnDamage", "_radiationDamage", "_baseDam"];
 
+_positionAGL = ASLtoAGL _position;
 
 //get affected Units
-_burnedUnits = (ASLtoAGL _position) nearEntities ["Man", _50burn];
-_radiatedUnits = (ASLtoAGL _position) nearEntities ["Man", _500rem];
+_burnedUnits = _positionAGL nearEntities ["Man", _50burn];
+_radiatedUnits = _positionAGL nearEntities ["Man", _500rem];
 
 
 //variable to store damage amount
@@ -40,7 +41,7 @@ _radiationDamage = [];
 	
 	
 	//adjust if 5000 rem applies
-	if ((_position distance _x) < _5000rem) then
+	if ((_positionAGL distance _x) < _5000rem) then
 	{
 		_baseDam = _baseDam * 4;
 	};
@@ -68,7 +69,7 @@ _radiationDamage = [];
 	
 	
 	//adjust if 100 % applies
-	if ((_position distance _x) < _100burn) then
+	if ((_positionAGL distance _x) < _100burn) then
 	{
 		_baseDam = 0.3;
 	};
@@ -85,13 +86,13 @@ _radiationDamage = [];
 //apply the calculated damage
 
 //instantly for burns
-[_burnedUnits, _burnDamage, "burn"] call freestylesNuclearBlast_fnc_applyDamage;
+[_burnedUnits, _burnDamage, "backblast"] call freestylesNuclearBlast_fnc_applyDamage;
 
 //spawn ui effects for players
 [_radiatedUnits, _radiationDamage, _duration] spawn freestylesNuclearBlast_fnc_spawnRadiationEffects;
 
 //overtime for radiation (5 minutes)
-[_radiatedUnits, _radiationDamage, _duration, 150, "burn"] spawn freestylesNuclearBlast_fnc_damageOverTime;
+[_radiatedUnits, _radiationDamage, _duration, 150, "ropeburn"] spawn freestylesNuclearBlast_fnc_damageOverTime;
 
 
 

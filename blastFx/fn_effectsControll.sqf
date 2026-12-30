@@ -46,7 +46,7 @@ if (_effects # 0) then
 		
 		_spikeScript = [_position, ceil ((random 3) + 4) * (0.9 * _yield + 0.73) + 5, _spikeSpeed, "B_556x45_Ball", _spikesLarge, 0.5, 0.1] spawn freestylesNuclearBlast_fnc_spikeSpawner;
 		
-		waitUntil {scriptDone _spikeScript};
+		//waitUntil {scriptDone _spikeScript};
 		
 		[_spikesLarge, _radFireball / 2, (0.9 * _yield + 0.73) * _rad20psi / _spikeSpeed, 1.5 * _radFireball / (1.5 * (0.9 * _yield + 0.73) * _rad20psi), _lifetimeLong, 0] remoteExec ["freestylesNuclearBlast_fnc_smokeSpikes", 0];
 		
@@ -57,7 +57,7 @@ if (_effects # 0) then
 		
 		_spikeScript = [_position, ceil ((random 5) + 14) * (0.9 * _yield + 0.73) + 7, _spikeSpeed, "B_556x45_Ball", _spikesSmall, 0.6, 0.2] spawn freestylesNuclearBlast_fnc_spikeSpawner;
 		
-		waitUntil {scriptDone _spikeScript};
+		//waitUntil {scriptDone _spikeScript};
 		
 		[_spikesSmall, _radFireball / 4, (0.9 * _yield + 0.73) * _rad20psi / _spikeSpeed, _radFireball / 2 / ((0.9 * _yield + 0.73) * _rad20psi) / 1.5, _lifetimeLong, 0] remoteExec ["freestylesNuclearBlast_fnc_smokeSpikes", 0];
 	}
@@ -70,7 +70,7 @@ if (_effects # 0) then
 		
 		_spikeScript = [_position, ceil (random 3) + 5, _spikeSpeed, "B_556x45_Ball", _spikesLarge] spawn freestylesNuclearBlast_fnc_spikeSpawner;
 		
-		waitUntil {scriptDone _spikeScript};
+		//waitUntil {scriptDone _spikeScript};
 		
 		[_spikesLarge, _spikeSize, 1.5 * _rad20psi / _spikeSpeed, _spikeSize / (0.25 * _rad20psi), _lifetimeShort, 0.1] remoteExec ["freestylesNuclearBlast_fnc_smokeSpikes", 0];
 	
@@ -82,7 +82,7 @@ if (_effects # 0) then
 		
 		_spikeScript = [_position, ceil (random 5) + 10, _spikeSpeed, "B_556x45_Ball", _spikesSmall] spawn freestylesNuclearBlast_fnc_spikeSpawner;
 		
-		waitUntil {scriptDone _spikeScript};
+		//waitUntil {scriptDone _spikeScript};
 		
 		[_spikesSmall, _spikeSize, 2 * _rad20psi / _spikeSpeed, _spikeSize / (0.75 * _rad20psi), _lifetimeShort, 0.1] remoteExec ["freestylesNuclearBlast_fnc_smokeSpikes", 0];
 	};
@@ -137,7 +137,7 @@ if (_effects # 4) then
 	{
 	
 		//calculate amount of rings
-		if(_yield >= 9.99 && _yield <= 50) then {_n = 1;};
+		if( _yield <= 50) then {_n = 1;};
 		if(_yield > 50 && _yield <= 1000) then {_n = 2;};
 		if(_yield > 1000) then {_n = 3;};
 		

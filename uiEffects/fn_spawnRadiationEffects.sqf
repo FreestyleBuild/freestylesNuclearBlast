@@ -17,7 +17,7 @@ params["_units", "_damage", "_duration"];
 
 
 {
-	if ((isPlayer _x) and ((_damage # _forEachIndex) != 0)) then
+	if ((isPlayer _x) and ((_damage # _forEachIndex) != 0) and (alive _x) and (_forEachIndex < count _damage)) then
 	{
 		[_duration, _damage # _forEachIndex, 1] remoteExec ["freestylesNuclearBlast_fnc_radiatedUI", _x];
 	};

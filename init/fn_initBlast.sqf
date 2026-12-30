@@ -26,6 +26,8 @@ Arguments:
 
 */
 
+params["_origin", "_yield", ["_debug", true], ["_effects", [true, true, true, true, true, true, true, true, true, true]], ["_fires", 0.1], ["_staticRadiation", - 1]];
+
 //only execute on the server
 if (!isServer) exitWith
 {
@@ -34,8 +36,6 @@ if (!isServer) exitWith
 		systemChat "Warning: Execute Freestyles Nuclear Blast script only on server/singlerplayer";
 	};
 };
-
-params["_origin", "_yield", ["_debug", true], ["_effects", [true, true, true, true, true, true, true, true, true, true]], ["_fires", 0.1], ["_staticRadiation", - 1]];
 
 private ["_radiationScript", "_shockwaveScript", "_spikesLarge", "_spikesSmall"];
 
@@ -77,9 +77,9 @@ if (_effects # 0) then
 
 
 //effects controll
-_effects deleteRange [0, 3];
+_fxFlags = _effects select [3];
 
-[_origin, _yield, _effects, _radFireball, _rad20psi, _rad1psi, 300, 40] spawn freestylesNuclearBlast_fnc_effectsControll;
+[_origin, _yield, _fxFlags, _radFireball, _rad20psi, _rad1psi, 300, 40] spawn freestylesNuclearBlast_fnc_effectsControll;
 
 
 if (_staticRadiation != -1) then

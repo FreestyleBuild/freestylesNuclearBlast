@@ -39,7 +39,7 @@ for "_i" from 1 to _iterations do
 		
 		
 		//adjust if inner radius applies
-		if ((_position distance _x) < _innerRadius) then
+		if (((ASLtoAGL _position) distance _x) < _innerRadius) then
 		{
 			_baseDam = _innerDamage;
 		};
@@ -55,6 +55,6 @@ for "_i" from 1 to _iterations do
 	[_radiatedUnits, _radiationDamage, _duration] spawn freestylesNuclearBlast_fnc_spawnRadiationEffects;
 
 	//overtime for radiation (5 minutes)
-	[_radiatedUnits, _radiationDamage, _duration, 150, "burn"] spawn freestylesNuclearBlast_fnc_damageOverTime;
+	[_radiatedUnits, _radiationDamage, _duration, 150, "ropeburn"] spawn freestylesNuclearBlast_fnc_damageOverTime;
 	sleep _intervall;
 };

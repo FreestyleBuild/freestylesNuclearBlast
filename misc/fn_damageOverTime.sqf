@@ -4,7 +4,7 @@ freestylesNuclearBlast_fnc_damageOverTime
 
 Applies damage to an array of characters over a period of time, itervall between applying damage can be adjusted.
 Uses freestylesNuclearBlast_fnc_applyDamage to damage the unit itself.
-Spawn this funtionc on server only.
+Spawn this function on server only.
 
 
 Arguments:

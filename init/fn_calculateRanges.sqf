@@ -28,5 +28,5 @@ _rad100thermal = (_yield ^ 0.43788) * 517.81986 + (_yield ^ 3) * 3.17366e-11 - (
 _rad50thermal = (_yield ^ 0.9993) * 283.0527 + (_yield ^ 5) * 9.10689e-22 + (_yield ^ 0.41672) * 598.33159 - 280.91567 * _yield;
 _radCrater = (_yield ^ 0.3342305) * 19.13638 + 0.4707669;
 
-_result = [_radFireball, _rad1psi, _rad5psi, _rad20psi, _rad5000rem, _rad500rem, _rad100thermal, _rad50thermal, _radCrater];
+_result = [_radFireball max 0, _rad1psi max 0, _rad5psi max 0, _rad20psi max 0, _rad5000rem max 0, _rad500rem max 0, _rad100thermal max 0, _rad50thermal max 0, _radCrater max 0];
 _result;
