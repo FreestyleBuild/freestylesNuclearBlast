@@ -73,5 +73,6 @@ class freestylesNuclearBlast
 		class resetFalloutState {};
 		class updateFalloutDoseUI {};
 		class updateFalloutDetector {};
+		class updateFalloutAshRain {};
 	};
 };

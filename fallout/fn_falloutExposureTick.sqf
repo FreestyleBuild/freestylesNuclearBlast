@@ -39,7 +39,7 @@ _dt = _dt min 30;
 
 private _posASL = getPosASLVisual _unit;
 private _rawDose = [_posASL, _now] call freestylesNuclearBlast_fnc_sampleFalloutDose;
-private _transmission = [_unit] call freestylesNuclearBlast_fnc_getFalloutProtection;
+private _transmission = ([_unit] call freestylesNuclearBlast_fnc_getFalloutProtection) # 0;
 
 private _effectiveDose = _rawDose * _transmission;
 private _addedRad = _effectiveDose * (_dt / 3600);
@@ -53,6 +53,7 @@ _unit setVariable ["FSNB_lastTransmission", _transmission, false];
 if (hasInterface && {_unit isEqualTo player}) then {
 	[_unit, (_dtSeconds min 3)] call freestylesNuclearBlast_fnc_updateFalloutDoseUI;
 	[_unit] call freestylesNuclearBlast_fnc_updateFalloutDetector;
+	[_unit] call freestylesNuclearBlast_fnc_updateFalloutAshRain;
 };
 
 // Throttled public sync for Zeus/admin inspection or server-side effects

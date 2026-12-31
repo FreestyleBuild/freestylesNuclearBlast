@@ -48,6 +48,13 @@ if (hasInterface && {_unit isEqualTo player}) then {
 			};
 			_uiState set [_x, -1];
 		} forEach ["color", "grain", "chrom"];
+		
+		private _particle = _uiState getOrDefault ["ash", objNull];
+		if (! isNull _particle) then
+		{
+			deleteVehicle _particle;
+			uiState set ["ash", objNull];
+		};
 	};
 };
 

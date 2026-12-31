@@ -16,6 +16,7 @@
 
 	Return Value:
 		NUMBER - Scalar transmission multiplier in [0, 1] (0 = fully shielded, 1 = no protection)
+		NUMBER - Scalar transmissionm multiplier only from environment effects
 */
 
 params [["_unit", player]];
@@ -81,4 +82,4 @@ private _overridePF = _unit getVariable ["FSNB_protectionPF_override", -1];
 private _totalPF = if (_overridePF >= 1) then { _overridePF } else { (_envPF * _gearPF) max 1 };
 
 private _transmission = 1 / _totalPF;
-(_transmission max 0) min 1
+[(_transmission max 0) min 1, 1 / _envPF]

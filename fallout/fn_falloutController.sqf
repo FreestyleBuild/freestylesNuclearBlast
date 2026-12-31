@@ -10,7 +10,7 @@
 	
 	Arguments:
 		0: NUMBER - _tickInterval : (Optional) Seconds between ticks (default: 4)
-		1: NUMBER - _syncDeltaRad : (Optional) Broadcast delta for accumulated rad (default: 5)
+		1: NUMBER - _syncDeltaRad : (Optional) Broadcast delta for accumulated rad (default: 2)
 
 	Return Value:
 		BOOL - True if started, false if already running or not on server
@@ -35,9 +35,12 @@ FSNB_falloutControllerEpoch = _epoch;
 	private _cleanup = {
 		FSNB_falloutControllerRunning = false;
 	};
-
+	
+	private _irradiatedUnits = true;
+	
 	while {FSNB_falloutControllerRunning && {FSNB_falloutControllerEpoch isEqualTo _epoch}} do {
-		if (isNil "FSNB_falloutZones" || {count FSNB_falloutZones isEqualTo 0}) exitWith {};
+		
+		if ((isNil "FSNB_falloutZones" || {count FSNB_falloutZones isEqualTo 0}) && ! _irradiatedUnits) exitWith {};
 
 		private _now = time;
 		private _pruned = false;
@@ -58,7 +61,7 @@ FSNB_falloutControllerEpoch = _epoch;
 			_pruned = true;
 		};
 
-		if (count FSNB_falloutZones isEqualTo 0) exitWith {
+		if ((count FSNB_falloutZones isEqualTo 0) && (! _irradiatedUnits)) exitWith {
 			if (_pruned) then {
 				publicVariable "FSNB_falloutZones";
 			};
@@ -67,19 +70,24 @@ FSNB_falloutControllerEpoch = _epoch;
 		if (_pruned) then {
 			publicVariable "FSNB_falloutZones";
 		};
-
+		
+		
+		// assume no irradiated usnit and update only if otherwise
+		_irradiatedUnits = false;
+		
 		// 1. Dispatch exposure tick to active players on their owning clients
 		private _seenOwners = [];
 		{
 			if (!isNull _x && (alive _x)) then {
 				private _owner = owner _x;
-				if ((!(_owner in _seenOwners))) then {
+				if (_owner >= 0 && (!(_owner in _seenOwners))) then {
 					_seenOwners pushBack _owner;
 					[_x, -1, _syncDelta, _now] remoteExec [
 						"freestylesNuclearBlast_fnc_falloutExposureTick",
 						_owner,
 						false
 					];
+					_irradiatedUnits = _irradiatedUnits || (_x getVariable ["FSNB_accumulatedRad_pub", 0] >= 50);
 				};
 			};
 		} forEach allPlayers;
@@ -88,6 +96,7 @@ FSNB_falloutControllerEpoch = _epoch;
 		{
 			if (!isNull _x && (alive _x) && (!isPlayer _x) && (local _x) && (simulationEnabled _x)) then {
 				[_x, -1, _syncDelta, _now] call freestylesNuclearBlast_fnc_falloutExposureTick;
+				_irradiatedUnits = _irradiatedUnits || (_x getVariable ["FSNB_accumulatedRad_pub", 0] >= 50);
 			};
 		} forEach allUnits;
 

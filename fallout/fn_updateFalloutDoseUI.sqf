@@ -29,6 +29,7 @@ if (isNil "_uiState") then {
 		["color", -1],
 		["grain", -1],
 		["chrom", -1],
+		["ash", objNull],
 		["fadeGen", 0]
 	];
 	missionNamespace setVariable ["FSNB_falloutUIState", _uiState];
@@ -114,20 +115,20 @@ if (_hColor >= 0) then {
 	private _contrast = 1 + (0.12 * _intensity);
 	private _offset = 0.02 * _intensity;
 	private _blend = [
-		0.22 * _intensity,
-		0.34 * _intensity,
-		0.24 * _intensity,
-		0.35 * _intensity
+		0.1 * _intensity,
+		0.15 * _intensity,
+		0.1 * _intensity,
+		0.2 * _intensity
 	];
-	private _colorMask = [0.78, 0.96, 0.80, 1 - (0.55 * _intensity)];
+	private _colorMask = [0.9, 0.95, 0.9, 1 - (0.55 * _intensity)];
 
 	_hColor ppEffectEnable true;
-	_hColor ppEffectAdjust [_brightness, _contrast, _offset, _blend, _colorMask, [0.299, 0.587, 0.114, 0]];
+	_hColor ppEffectAdjust [_brightness, _contrast, _offset, _blend, _colorMask, [0.299, 0.4, 0.114, 0]];
 	_hColor ppEffectCommit _commitTime;
 };
 
 if (_hGrain >= 0) then {
-	private _grainAmt = 0.06 + (0.34 * _intensity);
+	private _grainAmt = 0.06 + (0.1 * _intensity);
 	_hGrain ppEffectEnable true;
 	_hGrain ppEffectAdjust [_grainAmt, 1.15, 1, 0.2, 1.0, 1];
 	_hGrain ppEffectCommit _commitTime;
