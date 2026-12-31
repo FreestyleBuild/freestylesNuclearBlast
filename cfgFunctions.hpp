@@ -60,4 +60,18 @@ class freestylesNuclearBlast
 		class fireSound {};
 		class spawnFires {};
 	};
+	
+	class fallout
+	{
+		file = "freestylesNuclearBlast\fallout"
+		class createFalloutZone {};
+		class debugFalloutMarkers {};
+		class sampleFalloutDose {};
+		class getFalloutProtection {};
+		class falloutController {};
+		class falloutExposureTick {};
+		class resetFalloutState {};
+		class updateFalloutDoseUI {};
+		class updateFalloutDetector {};
+	};
 };
